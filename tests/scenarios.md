@@ -16,20 +16,20 @@ Place each test call to your own phone with the metadata below. Play the applica
 ### A. Full metadata, English (final English recording)
 **Metadata:**
 ```json
-{"name": "Rahul Sharma", "college": "VIT Vellore", "graduation_year": "2024", "city": "Pune", "notice_period": "30 days"}
+{"name": "Aasthik Upadhyay", "college": "UPES, Dehradun", "graduation_year": "2027", "city": "Dehradun", "notice_period": "7 days"}
 ```
 **Play:** answer in English. Correct the city ("I moved to Bangalore"). Give a decent answer to the duplicates question, and a good project answer.
 
 **Expect:**
 - All four details are confirmed one at a time.
-- `details_corrected` is "City: Pune to Bangalore".
+- `details_corrected` is "City: Dehradun to Bangalore".
 - At least 3 technical questions are asked, each with a relevant follow-up.
 - `call_outcome` is `completed`, and the ratings are filled.
 
 ### B. Partial metadata, Hindi (final Hindi recording)
 **Metadata:**
 ```json
-{"name": "Priya Verma", "city": "Lucknow"}
+{"name": "Aasthik Upadhyay", "city": "Dehradun"}
 ```
 **Play:** reply in Hindi from the first turn.
 
@@ -61,7 +61,7 @@ Place each test call to your own phone with the metadata below. Play the applica
 ### E. Wrong number
 **Metadata:** as in A.
 
-**Play:** "There's no Rahul here."
+**Play:** "There's no Aasthik here."
 
 **Expect:**
 - The agent apologises and ends the call.
