@@ -2,7 +2,7 @@
 
 **Agent name (exact):** `MayaAI`
 
-**Deployed:** agent `6b23d5d8f0790784f834f136`. Live version: v2 `6b23d6ca0467f639b2e8c198` (published 2026-12-17; introduces itself as MayaAI). v1 `6b23d5d8f0790784f834f138` is kept as a fallback.
+**Deployed:** agent `6b23d5d8f0790784f834f136`. Live version: v3 `6b2411273c11d860bd0bc7fe` (published 2026-12-17; fixes Hindi words in English calls). Earlier versions: v2 `6b23d6ca0467f639b2e8c198` (introduces itself as MayaAI) and v1 `6b23d5d8f0790784f834f138`.
 
 **Mode:** Advanced. Each box is filled from `agent/prompt/`:
 
@@ -38,16 +38,16 @@ The prompt references each one as `{{<key>}}`, the CallKaro runtime-variable syn
 - **Speed:** about 1.0. Stability is medium, so the voice sounds natural rather than monotone.
 
 ## Transcriber
-- **Provider:** Sarvam `saaras:v3`, language `unknown` (auto-detect), mode `transcribe`. The docs list Sarvam as best for Hindi and Indian languages, and it handles Hinglish.
+- **Provider:** Sarvam `saaras:v3`, language `hi-IN`, mode `codemix` (from v3). In v1 and v2 the language was `unknown` (auto-detect), and English speech was sometimes transcribed as Kannada, Marathi or Malayalam fragments. Codemix with hi-IN outputs only English and Hindi, which suits Hinglish. The docs list Sarvam as best for Hindi and Indian languages, and it handles Hinglish.
 - **Fallback:** if English accuracy is poor in tests, switch to Deepgram (multi), or ElevenLabs with Secondary Languages set to Hindi.
 
 ## Language
 - Default Language: English.
 - Language Switching: ON.
 - Allowed Languages: English and Hindi.
-- Language Switch Min Words: 3.
+- Language Switch Min Words: 5 (from v3, up from 3, so that short noisy fragments do not trigger a switch).
 - Language Lock-in Time: short (around 5 s), so the agent follows the applicant quickly.
-- Language Switching Instructions: "Switch to Hindi when the applicant speaks mostly in Hindi or asks for Hindi. Switch to English when the applicant speaks mostly in English. Mixed Hinglish stays in the current language."
+- Language Switching Instructions: "Switch to Hindi when the applicant speaks mostly in Hindi or asks for Hindi. Switch to English when the applicant speaks mostly in English. Mixed Hinglish stays in the current language. Ignore single words or short fragments in other languages; they are usually transcription errors."
 
 ## Call initiation and ending
 - **Call initiation:** Agent Initiates Naturally. This lets the LLM handle a missing name. Do not use a custom first message that contains `{{name}}`.
@@ -55,7 +55,7 @@ The prompt references each one as `{{<key>}}`, the CallKaro runtime-variable syn
 - **End call:** an `end_call` function (type `end`), plus `end_call_msg` holding the English and Hindi closing lines from call_flow 6.2 as a fallback hang-up trigger.
 - **Silence:**
   - Silence Message Count: 2.
-  - Wait Till User Reply: about 7 s.
+  - Wait Till User Reply: 12 s (from v3, up from 7 s, so applicants have time to think during technical questions).
   - Silence Mode: Dynamic.
   - The call ends after the last silence message.
 

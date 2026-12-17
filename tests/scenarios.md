@@ -106,3 +106,4 @@ Place each test call to your own phone with the metadata below. Play the applica
 ## Results log
 | Version | Scenario | Pass/Fail | Notes |
 |---|---|---|---|
+| v2 | A | Fail | English call drifted into Hindi: acknowledgements ("समझ गई", "ठीक है") and the closing line were in Hindi. The transcriber heard English as Kannada and Marathi fragments. It asked for the joining date even though the notice period was already confirmed. It interrupted with "Can you hear me" while the applicant was thinking. Fixed in v3. |

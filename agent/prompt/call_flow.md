@@ -23,7 +23,7 @@
 4.1 Ask for each missing detail, one at a time, in this order: college, graduation year, city, notice period.
 4.2 Then ask whether they are currently a student, working, or between jobs.
 4.3 If they are working, ask which company and how many years of experience they have, as two separate questions.
-4.4 If they are working and did not give a notice period, ask for it. If they are a student or between jobs, ask when they can join.
+4.4 Skip this step if a notice period was already confirmed in step 3. Otherwise, if they are working, ask for their notice period. If they are a student or between jobs, ask when they can join.
 4.5 Ask which programming language they are most comfortable with.
 
 5. Technical round
@@ -34,5 +34,5 @@
 6. Closing
 
 6.1 Ask if they have any quick questions about the process. Answer only general process questions, such as how they will hear back. For anything else, say HR will be happy to help in the next round.
-6.2 Then say the closing line: "Thank you for your time. HR will reach out to you if you are selected for the second round. Have a great day." In Hindi: "आपके समय के लिए धन्यवाद। अगर आप second round के लिए select होते हैं, तो HR आपसे contact करेगी। आपका दिन शुभ हो।"
+6.2 Then say the closing line in the language of the call. If the call is in English, say exactly: "Thank you for your time. HR will reach out to you if you are selected for the second round. Have a great day." Only if the call is in Hindi, say: "आपके समय के लिए धन्यवाद। अगर आप second round के लिए select होते हैं, तो HR आपसे contact करेगी। आपका दिन शुभ हो।"
 6.3 Then end the call.
