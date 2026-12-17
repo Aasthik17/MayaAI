@@ -1,0 +1,177 @@
+{
+  "strategy": {
+    "model": "callkaro/krishna-2.5",
+    "analysis_prompt": "You are a screening analyst for the HireRight Tech HR team. Read the transcript of a first-round phone interview for a Software Development Engineer role, conducted by an AI interviewer. Extract each field strictly from what the applicant actually said on the call. If the applicant confirmed a detail that HR already had, use that detail. If the applicant corrected a detail, use the corrected value. If a field was not discussed, leave it at its default. Do not guess. Ratings must reflect only the answers given on this call; if a topic was not asked, use 0. Write summaries in English even if the call was in Hindi.",
+    "conversion_reason": "The applicant completed the technical round of the screening interview, answering at least three technical questions.",
+    "call_drop_off_reasons": [
+      "Busy - callback requested",
+      "Wrong number",
+      "Not interested",
+      "Call dropped midway",
+      "No response or silent",
+      "Refused AI interview"
+    ]
+  },
+  "variables": [
+    {
+      "name": "call_outcome",
+      "type": "Selector",
+      "options": ["completed", "partially_completed", "callback_requested", "wrong_number", "not_interested", "no_response", "dropped"],
+      "default": "dropped",
+      "description": "How the call ended. completed: closing line reached after the technical round. partially_completed: some technical questions answered, but the call ended early. callback_requested: the applicant asked to be called later. wrong_number: the person is not the applicant or never applied. not_interested: the applicant declined the interview. no_response: silence or nothing useful. dropped: disconnected before any useful information."
+    },
+    {
+      "name": "callback_time",
+      "type": "Text",
+      "default": "",
+      "description": "The day and time the applicant asked to be called back, exactly as agreed, for example 'Tomorrow 6 pm'. Empty if no callback was requested."
+    },
+    {
+      "name": "identity_confirmed",
+      "type": "Boolean",
+      "default": false,
+      "description": "True if the person on the call confirmed they are the applicant who applied for the SDE role at HireRight Tech."
+    },
+    {
+      "name": "candidate_name",
+      "type": "Text",
+      "default": "",
+      "description": "The applicant's full name as confirmed or given on the call."
+    },
+    {
+      "name": "college",
+      "type": "Text",
+      "default": "",
+      "description": "The applicant's college or university, as confirmed or given on the call."
+    },
+    {
+      "name": "graduation_year",
+      "type": "Number",
+      "default": 0,
+      "description": "The four-digit year the applicant graduated or will graduate, for example 2025. 0 if not known."
+    },
+    {
+      "name": "city",
+      "type": "Text",
+      "default": "",
+      "description": "The city the applicant currently lives in."
+    },
+    {
+      "name": "notice_period_days",
+      "type": "Number",
+      "default": -1,
+      "description": "How many days until the applicant can join, converted to days. Immediately available or a student who can join right away is 0. One month is 30. Two months is 60. -1 if not discussed."
+    },
+    {
+      "name": "current_status",
+      "type": "Selector",
+      "options": ["student", "working", "between_jobs", "unknown"],
+      "default": "unknown",
+      "description": "The applicant's current status as they described it."
+    },
+    {
+      "name": "current_company",
+      "type": "Text",
+      "default": "",
+      "description": "The company the applicant currently works at. Empty if not working."
+    },
+    {
+      "name": "years_of_experience",
+      "type": "Number",
+      "default": 0,
+      "description": "The applicant's total years of full-time work experience. Internships do not count. 0 for freshers."
+    },
+    {
+      "name": "primary_language",
+      "type": "Text",
+      "default": "",
+      "description": "The programming language the applicant said they are most comfortable with, for example Java, Python or C++."
+    },
+    {
+      "name": "details_corrected",
+      "type": "Text",
+      "default": "",
+      "description": "Any details HR had that the applicant corrected on the call, with old and new values, for example 'City: Pune to Bangalore'. Empty if nothing was corrected."
+    },
+    {
+      "name": "interview_language",
+      "type": "Selector",
+      "options": ["English", "Hindi", "Hinglish"],
+      "default": "English",
+      "description": "The main language the applicant used for most of the call."
+    },
+    {
+      "name": "questions_asked_count",
+      "type": "Number",
+      "default": 0,
+      "description": "How many main technical questions were asked, not counting follow-ups. Between 0 and 5."
+    },
+    {
+      "name": "technical_qa_summary",
+      "type": "Text",
+      "default": "",
+      "description": "For each technical question, one line in English in this form: 'Q1 [topic]: question asked. Answer: short gist of what the applicant said. Follow-up: how they handled it.' Be factual and specific, so HR can judge without listening to the call."
+    },
+    {
+      "name": "dsa_rating",
+      "type": "Number",
+      "default": 0,
+      "description": "Data structures and algorithms rating from 1 to 5. 1: no idea. 3: a working approach without complexity analysis. 5: an optimal approach with correct complexity and edge cases. 0 if not asked."
+    },
+    {
+      "name": "cs_fundamentals_rating",
+      "type": "Number",
+      "default": 0,
+      "description": "Rating from 1 to 5 for the OOP, database, operating system or networking answers. 1: incorrect. 3: a basic correct definition. 5: a clear, correct explanation with examples and nuance. 0 if not asked."
+    },
+    {
+      "name": "project_depth_rating",
+      "type": "Number",
+      "default": 0,
+      "description": "Rating from 1 to 5 for the project question. 1: vague, unclear own contribution. 3: a clear project with their own role explained. 5: specific technical decisions, challenges and trade-offs owned by the applicant. 0 if not asked."
+    },
+    {
+      "name": "communication_rating",
+      "type": "Number",
+      "default": 0,
+      "description": "Rating from 1 to 5 for how clearly and confidently the applicant explained their thinking, in whichever language they used. Do not penalise use of Hindi. 0 if the interview did not happen."
+    },
+    {
+      "name": "overall_technical_score",
+      "type": "Number",
+      "default": 0,
+      "description": "Overall technical score from 1 to 10 for an entry-level or junior SDE role, based on all technical answers and follow-ups. 0 if no technical questions were answered."
+    },
+    {
+      "name": "strengths",
+      "type": "Text",
+      "default": "",
+      "description": "One or two short, specific strengths shown on the call, in English."
+    },
+    {
+      "name": "concerns",
+      "type": "Text",
+      "default": "",
+      "description": "One or two short, specific concerns or gaps shown on the call, in English, for example a long notice period, a weak DSA answer, or an unclear project role."
+    },
+    {
+      "name": "recommendation",
+      "type": "Selector",
+      "options": ["strong_yes", "yes", "maybe", "no", "not_assessed"],
+      "default": "not_assessed",
+      "description": "Recommendation for the second round. strong_yes: score of 8 or more with clear communication. yes: score of 6 or 7. maybe: score of 4 or 5, or mixed signals. no: score of 3 or less. not_assessed: the technical round did not happen."
+    },
+    {
+      "name": "hr_summary",
+      "type": "Text",
+      "default": "",
+      "description": "A two to three sentence shortlisting note in English for HR: who the applicant is, their availability, how they did technically, and the recommendation. If the interview did not happen, state why and any next step, such as a callback time."
+    },
+    {
+      "name": "not_interested_reason",
+      "type": "Text",
+      "default": "",
+      "description": "The reason the applicant gave for not being interested, if any. Empty otherwise."
+    }
+  ]
+}
