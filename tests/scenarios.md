@@ -107,3 +107,5 @@ Place each test call to your own phone with the metadata below. Play the applica
 | Version | Scenario | Pass/Fail | Notes |
 |---|---|---|---|
 | v2 | A | Fail | English call drifted into Hindi: acknowledgements ("समझ गई", "ठीक है") and the closing line were in Hindi. The transcriber heard English as Kannada and Marathi fragments. It asked for the joining date even though the notice period was already confirmed. It interrupted with "Can you hear me" while the applicant was thinking. Fixed in v3. |
+| v3 | A | Pass | English call worked well (user's report). |
+| v3 | B | Fail | Short Hindi replies (हाँ) were transcribed as "Han", "Oh" or "How?", and the agent switched back to English to ask whether the applicant meant yes. Fixed in v4 with a short-reply rule, a 30 s language lock-in and a transcriber prompt. |
